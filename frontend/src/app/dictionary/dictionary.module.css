@@ -1,0 +1,807 @@
+
+/* =========================
+   ページ全体
+========================= */
+
+.shell {
+  min-height: 100vh;
+  background: #f4f2e9;
+  color: #172d29;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  padding: 24px max(20px, calc((100vw - 880px) / 2)) 32px;
+  box-sizing: border-box;
+}
+
+.shell * {
+  box-sizing: border-box;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #b8c3b7;
+  padding-bottom: 18px;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #172d29;
+  text-decoration: none;
+}
+
+.logo span,
+.hero h1 span {
+  color: #e36b3e;
+}
+
+.demo {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border: 1px solid #81958a;
+  border-radius: 20px;
+  padding: 6px 10px;
+}
+
+/* =========================
+   メインタイトル
+========================= */
+
+.hero {
+  padding: 40px 0 28px;
+}
+
+.eyebrow {
+  color: #64796e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 7vw, 66px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.15;
+  margin: 12px 0 18px;
+}
+
+.muted {
+  color: #52675e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================
+   検索フォーム
+========================= */
+
+.searchForm {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.searchForm input {
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  font-size: 16px;
+  color: #172d29;
+  background: #fffefa;
+  border: 1px solid #b8c3b7;
+  border-radius: 10px;
+}
+
+.searchButton {
+  padding: 14px 24px;
+  color: white;
+  background: #173d33;
+  font-weight: 800;
+  white-space: nowrap;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.searchButton:hover:not(:disabled) {
+  background: #285344;
+}
+
+.searchButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+   注目ワード
+========================= */
+
+.trending {
+  margin-bottom: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionHeader h2 {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.sectionHeader > span {
+  color: #64796e;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   カテゴリ
+========================= */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.filters button,
+.related button {
+  color: #315a49;
+  background: transparent;
+  border: 1px solid #b8c3b7;
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filters .active {
+  color: white;
+  background: #173d33;
+  border-color: #173d33;
+}
+
+.category {
+  display: inline-block;
+  background: #e7eee4;
+  color: #315a49;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px 9px;
+  border-radius: 5px;
+}
+
+/* =========================
+   ワードカード
+========================= */
+
+.wordGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wordCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 150px;
+  padding: 18px;
+  background: #fffefa;
+  color: #172d29;
+  text-align: left;
+  border: 1px solid #d3d9ce;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.wordCard:hover:not(:disabled) {
+  border-color: #315a49;
+  transform: translateY(-2px);
+}
+
+.wordCard:disabled {
+  cursor: wait;
+}
+
+.wordCard strong {
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  color: #64796e;
+  font-size: 12px;
+  line-height: 1.6;
+  padding-bottom: 15px;
+}
+
+.arrow {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  color: #e36b3e;
+  font-size: 20px;
+}
+
+/* =========================
+   検索結果
+========================= */
+
+.detail {
+  background: #fffefa;
+  border: 1px solid #d3d9ce;
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 36px);
+  margin-top: 24px;
+  box-shadow: 0 8px 28px #21382d0b;
+}
+
+.detailHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.aiLabel {
+  color: #64796e;
+  font-size: 11px;
+}
+
+.detail h2 {
+  font-size: clamp(24px, 5vw, 36px);
+  line-height: 1.4;
+  font-weight: 900;
+  margin: 14px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  color: #52675e;
+  font-size: 15px;
+}
+
+.detailSection {
+  border-top: 1px solid #e4e8df;
+  padding-top: 20px;
+  margin-top: 24px;
+}
+
+.detailSection h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.detailSection h3 span {
+  color: #e36b3e;
+  font-size: 12px;
+}
+
+.detailSection p {
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+/* =========================
+   使用例・関連ワード
+========================= */
+
+.example {
+  margin: 0;
+  padding: 16px;
+  color: #172d29;
+  background: #f4f2e9;
+  border-left: 3px solid #e36b3e;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.related button:hover:not(:disabled) {
+  background: #e7eee4;
+}
+
+/* =========================
+   ローディング
+========================= */
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  color: #64796e;
+  gap: 15px;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #e4e8df;
+  border-top-color: #e36b3e;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  color: #a42e25;
+  font-size: 14px;
+}
+
+/* =========================
+   クイズへのリンク
+========================= */
+
+.crossLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid #b8c3b7;
+  border-radius: 12px;
+}
+
+.crossLink h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.crossLink a {
+  color: #173d33;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer {
+  text-align: center;
+  color: #64796e;
+  font-size: 11px;
+  margin-top: 30px;
+}
+
+/* =========================
+   アクセシビリティ
+========================= */
+
+.shell button:focus-visible,
+.shell input:focus-visible,
+.shell a:focus-visible {
+  outline: 3px solid #e36b3e;
+  outline-offset: 2px;
+}
+
+/* =========================
+   レスポンシブ対応
+========================= */
+
+@media (max-width: 720px) {
+  .wordGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 16px;
+  }
+
+  .hero {
+    padding: 28px 0 20px;
+  }
+
+  .searchButton {
+    padding: 12px 15px;
+  }
+
+  .wordCard {
+    padding: 12px;
+    min-height: 145px;
+  }
+
+  .wordCard strong {
+    font-size: 15px;
+  }
+
+  .crossLink {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+
+  .wordCard {
+    transition: none;
+  }
+}
+
+
+/* =========================
+   AIチャットパネル
+========================= */
+
+.chatPanel {
+  margin-top: 24px;
+  padding: clamp(18px, 4vw, 32px);
+  background: #fffefa;
+  border: 1px solid #d3d9ce;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px #21382d0b;
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.chatHeader h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(17px, 3vw, 22px);
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.chatAccent {
+  color: #e36b3e;
+  font-size: 24px;
+}
+
+.clearChat {
+  color: #64796e;
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.clearChat:hover:not(:disabled) {
+  color: #173d33;
+  text-decoration: underline;
+}
+
+.clearChat:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   会話のテーマ
+========================= */
+
+.chatTopic {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-top: 18px;
+  background: #f4f2e9;
+  border-radius: 8px;
+}
+
+.chatTopic span {
+  color: #64796e;
+  font-size: 11px;
+}
+
+.chatTopic strong {
+  color: #173d33;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   メッセージ一覧
+========================= */
+
+.chatMessages {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding: 24px 2px;
+}
+
+.assistantRow,
+.userRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.userRow {
+  justify-content: flex-end;
+}
+
+.assistantRow {
+  justify-content: flex-start;
+}
+
+.aiAvatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: #173d33;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+.messageContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 85%;
+  min-width: 0;
+}
+
+.userRow .messageContent {
+  align-items: flex-end;
+}
+
+.messageLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64796e;
+}
+
+
+/* =========================
+   吹き出し
+========================= */
+
+.assistantBubble,
+.userBubble {
+  padding: 13px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistantBubble {
+  color: #172d29;
+  background: #edf2e9;
+  border-radius: 4px 14px 14px 14px;
+}
+
+.userBubble {
+  color: white;
+  background: #173d33;
+  border-radius: 14px 4px 14px 14px;
+}
+
+
+/* =========================
+   おすすめ質問
+========================= */
+
+.chatSuggestions {
+  padding-top: 16px;
+  border-top: 1px solid #e4e8df;
+}
+
+.chatSuggestions > p {
+  color: #64796e;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.chatSuggestionList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chatSuggestionList button {
+  background: transparent;
+  color: #315a49;
+  border: 1px solid #b8c3b7;
+  border-radius: 25px;
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.chatSuggestionList button:hover:not(:disabled) {
+  background: #e7eee4;
+}
+
+.chatSuggestionList button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   質問入力フォーム
+========================= */
+
+.chatForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.chatForm input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  color: #172d29;
+  background: #fffefa;
+  border: 1px solid #b8c3b7;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.chatSendButton {
+  padding: 12px 20px;
+  background: #173d33;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chatSendButton:hover:not(:disabled) {
+  background: #285344;
+}
+
+.chatSendButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chatDisclaimer {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #64796e;
+  text-align: center;
+  margin-top: 12px;
+}
+
+
+/* =========================
+   回答生成中のアニメーション
+========================= */
+
+.typingDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 10px;
+}
+
+.typingDots span {
+  width: 6px;
+  height: 6px;
+  background: #64796e;
+  border-radius: 50%;
+  animation: chatPulse 1.2s ease-in-out infinite;
+}
+
+.typingDots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typingDots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes chatPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+
+/* =========================
+   レスポンシブ対応
+========================= */
+
+@media (max-width: 480px) {
+  .chatPanel {
+    padding: 16px;
+  }
+
+  .chatHeader {
+    align-items: flex-start;
+  }
+
+  .messageContent {
+    max-width: 88%;
+  }
+
+  .assistantBubble,
+  .userBubble {
+    font-size: 13px;
+    padding: 10px 13px;
+  }
+
+  .aiAvatar {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+  }
+
+  .chatSendButton {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typingDots span {
+    animation: none;
+  }
+}

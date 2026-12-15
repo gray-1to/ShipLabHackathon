@@ -3,6 +3,10 @@ from pydantic import BaseModel
 
 app = FastAPI(title="My Web App API")
 
+from app.dictionary import router as dictionary_router
+
+app.include_router(dictionary_router)
+
 
 class MessageRequest(BaseModel):
     name: str
