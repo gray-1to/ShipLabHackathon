@@ -19,6 +19,4 @@ def health():
 
 @app.post("/api/hello", response_model=MessageResponse)
 def hello(request: MessageRequest):
-    return MessageResponse(
-        message=f"こんにちは、{request.name}さん！"
-    )
+    return MessageResponse(message=f"こんにちは、{request.name}さん！")
