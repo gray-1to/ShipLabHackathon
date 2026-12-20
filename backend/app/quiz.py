@@ -1,5 +1,15 @@
+import logging
+import os
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+
+from app.services.adaption_service import (
+    estimate_answer_cost,
+    generate_answer,
+)
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/quiz", tags=["quiz"])
 
@@ -114,30 +124,104 @@ def answer(request: AnswerRequest):
 # =========================
 
 
+
 @router.post("/ask")
 def ask(request: AskRequest):
     """
-    ユーザーの質問に回答する。
+    AIへの質問に回答する。
 
-    現在はキーワードマッチングによるダミー実装。
-    将来的にAdaption APIへ置き換える。
+    mock: ダミーデータによる回答
+    estimate: API料金の概算
+    adaption: Adaption APIによる回答
     """
 
-    text = request.question.strip()
+    question = request.question.strip()
 
-    if "オリンピック" in text or "五輪" in text:
-        result = QUESTIONS[0]["explanation"]
+    if not question:
+        raise HTTPException(
+            status_code=422,
+            detail="Question must not be empty",
+        )
 
-    elif "W杯" in text or "ワールドカップ" in text:
-        result = QUESTIONS[1]["explanation"]
+    mode = os.getenv(
+        "AI_MODE",
+        "mock",
+    ).lower()
 
-    elif "令和" in text:
-        result = QUESTIONS[2]["explanation"]
+    # =========================
+    # 料金見積もりモード
+    # =========================
 
-    else:
-        result = "デモでは冬季五輪、サッカーW杯、令和の年号について回答できます。"
+    if mode == "estimate":
+        estimate = estimate_answer_cost(question)
 
-    return {
-        "answer": result,
-        "mode": "mock",
-    }
+        return {
+            "answer": (
+                "Adaption APIの料金見積もり結果\n\n"
+                f"モデル: {estimate['model']}\n"
+                f"想定入力トークン数: "
+                f"{estimate['estimated_input_tokens']}\n"
+                f"想定出力トークン数: "
+                f"{estimate['estimated_output_tokens']}\n"
+                f"概算料金: "
+                f"{estimate['estimated_cost_credits']:.6f} credits\n\n"
+                "Web検索の追加費用などは含みません。\n"
+                "実際のAPI呼び出しは行っていません。"
+            ),
+            "mode": "estimate",
+            "estimate": estimate,
+        }
+
+    # =========================
+    # Adaption APIモード
+    # =========================
+
+    if mode == "adaption":
+        try:
+            return generate_answer(question)
+
+        except Exception:
+            logger.exception("Adaption API request failed")
+
+            raise HTTPException(
+                status_code=502,
+                detail="Adaption API request failed",
+            ) from None
+
+    # =========================
+    # ダミー回答モード
+    # =========================
+
+    if mode == "mock":
+
+        if (
+            "オリンピック" in question
+            or "五輪" in question
+        ):
+            result = QUESTIONS[0]["explanation"]
+
+        elif (
+            "W杯" in question
+            or "ワールドカップ" in question
+        ):
+            result = QUESTIONS[1]["explanation"]
+
+        elif "令和" in question:
+            result = QUESTIONS[2]["explanation"]
+
+        else:
+            result = (
+                "デモでは冬季五輪、サッカーW杯、"
+                "令和の年号について回答できます。"
+            )
+
+        return {
+            "answer": result,
+            "mode": "mock",
+        }
+
+    raise HTTPException(
+        status_code=500,
+        detail="Invalid AI_MODE configuration",
+    )
+

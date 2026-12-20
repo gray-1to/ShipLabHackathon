@@ -23,7 +23,23 @@ type Result = {
 
 type AskResponse = {
   answer: string;
-  mode: string;
+  mode: "mock" | "estimate" | "adaption";
+
+  model?: string;
+
+  usage?: {
+    input_tokens: number | null;
+    output_tokens: number | null;
+    total_tokens: number | null;
+    cost_usd: number | null;
+  };
+
+  estimate?: {
+    model: string;
+    estimated_input_tokens: number;
+    estimated_output_tokens: number;
+    estimated_cost_credits: number;
+  };
 };
 
 type Mode = "quiz" | "ask";
@@ -74,6 +90,7 @@ export default function QuizPage() {
   // AI質問関連
   const [prompt, setPrompt] = useState("");
   const [reply, setReply] = useState("");
+  const [askResponse, setAskResponse] = useState<AskResponse | null>(null);
 
   // 共通状態
   const [busy, setBusy] = useState(false);
@@ -164,6 +181,7 @@ export default function QuizPage() {
     setBusy(true);
     setError("");
     setReply("");
+    setAskResponse(null);
 
     try {
       const response = await api<AskResponse>("ask", {
@@ -171,6 +189,7 @@ export default function QuizPage() {
       });
 
       setReply(response.answer);
+      setAskResponse(response);
     } catch {
       setError("回答の取得に失敗しました。");
     } finally {
@@ -399,8 +418,8 @@ export default function QuizPage() {
             <h2>2026年について質問しよう</h2>
 
             <p className={styles.muted}>
-              現在は固定データによる回答です。
-              Adaptionには接続していません。
+              2026年のできごとについて質問できます。
+              動作モードに応じて、AI回答または料金見積もりを表示します。
             </p>
 
             {/* 質問例 */}
@@ -416,6 +435,7 @@ export default function QuizPage() {
                   onClick={() => {
                     setPrompt(suggestion);
                     setReply("");
+                    setAskResponse(null);
                   }}
                 >
                   {suggestion}
@@ -446,16 +466,59 @@ export default function QuizPage() {
             </button>
 
             {/* AIの回答 */}
-            {reply && (
+            {reply && askResponse && (
               <div
                 className={styles.feedback}
                 role="status"
               >
                 <strong>
-                  AI回答（ダミー）
+                  {askResponse.mode === "estimate"
+                    ? "API料金見積もり"
+                    : askResponse.mode === "adaption"
+                      ? "Adaption AIによる回答"
+                      : "AI回答（ダミー）"}
                 </strong>
 
                 <p>{reply}</p>
+
+                {/* 実際のAPI利用料金 */}
+                {askResponse.mode === "adaption" &&
+                  askResponse.usage && (
+                    <div
+                      style={{
+                        borderTop: "1px solid #d3d9ce",
+                        marginTop: "16px",
+                        paddingTop: "12px",
+                        fontSize: "13px",
+                      }}
+                    >
+                      <strong>API利用状況</strong>
+
+                      <p>モデル：{askResponse.model}</p>
+
+                      <p>
+                        入力トークン：
+                        {askResponse.usage.input_tokens ?? "不明"}
+                      </p>
+
+                      <p>
+                        出力トークン：
+                        {askResponse.usage.output_tokens ?? "不明"}
+                      </p>
+
+                      <p>
+                        合計トークン：
+                        {askResponse.usage.total_tokens ?? "不明"}
+                      </p>
+
+                      <p>
+                        利用料金：
+                        {askResponse.usage.cost_usd != null
+                          ? `$${askResponse.usage.cost_usd.toFixed(6)}`
+                          : "取得できませんでした"}
+                      </p>
+                    </div>
+                  )}
               </div>
             )}
           </>
