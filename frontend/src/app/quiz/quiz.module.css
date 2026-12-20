@@ -354,3 +354,244 @@
     font-size: 48px;
   }
 }
+
+
+/* =========================
+   スコアボード
+========================= */
+
+.scoreBoard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.scoreCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #fffefa;
+  border: 1px solid #d3d9ce;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.scoreCard > span {
+  color: #52675e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scoreCard strong {
+  font-size: 42px;
+  line-height: 1.2;
+  color: #173d33;
+}
+
+.versus {
+  color: #e36b3e;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+
+/* =========================
+   対戦結果
+========================= */
+
+.battleResult {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #d3d9ce;
+}
+
+.battleResult h3,
+.explanationHeader h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.resultCard {
+  min-width: 0;
+  background: #fffefa;
+  border: 1px solid #d3d9ce;
+  border-radius: 12px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.resultCard > p:first-child {
+  color: #52675e;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.resultCard h4 {
+  margin: 12px 0;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.correctBadge,
+.wrongBadge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.correctBadge {
+  background: #e3f3e6;
+  color: #277547;
+}
+
+.wrongBadge {
+  background: #ffede7;
+  color: #bc4736;
+}
+
+.aiReason {
+  margin-top: 12px;
+  color: #52675e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.correctAnswer {
+  margin-top: 16px;
+  padding: 14px;
+  background: #e3f3e6;
+  border-radius: 9px;
+  color: #173d33;
+  font-weight: 800;
+}
+
+
+/* =========================
+   Web検索による解説
+========================= */
+
+.explanationPanel {
+  margin-top: 24px;
+  padding: 20px;
+  background: #eef3e9;
+  border: 1px solid #ccd9c8;
+  border-radius: 12px;
+}
+
+.explanationHeader h3 {
+  margin-top: 12px;
+}
+
+.explanationText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.sources {
+  border-top: 1px solid #ccd9c8;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.sources h4 {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.sources ol {
+  padding-left: 20px;
+  list-style: decimal;
+}
+
+.sources li {
+  margin: 8px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.sources a {
+  color: #315a49;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+/* =========================
+   次の問題
+========================= */
+
+.nextButton {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  background: transparent;
+  color: #173d33;
+  border: 1px solid #b8c3b7;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.nextButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.usage {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #d3d9ce;
+  font-size: 13px;
+}
+
+
+/* =========================
+   レスポンシブ対応
+========================= */
+
+@media (max-width: 480px) {
+  .scoreBoard {
+    gap: 8px;
+  }
+
+  .scoreCard {
+    padding: 12px 8px;
+  }
+
+  .scoreCard strong {
+    font-size: 34px;
+  }
+
+  .resultGrid {
+    gap: 8px;
+  }
+
+  .resultCard {
+    padding: 12px;
+  }
+
+  .resultCard h4 {
+    font-size: 17px;
+  }
+
+  .explanationPanel {
+    padding: 16px;
+  }
+}

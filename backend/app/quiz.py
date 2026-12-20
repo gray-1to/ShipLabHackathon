@@ -9,6 +9,11 @@ from app.services.adaption_service import (
     generate_answer,
 )
 
+from app.services.battle_service import (
+    AIAnswer,
+    generate_battle_answer,
+)
+
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/quiz", tags=["quiz"])
@@ -71,6 +76,18 @@ class AnswerRequest(BaseModel):
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
 
+class BattleRequest(BaseModel):
+    question_id: str
+    selected: int = Field(ge=0, le=3)
+
+
+class ExplanationRequest(BaseModel):
+    question_id: str
+    ai_selected: int | None = Field(
+        default=None,
+        ge=0,
+        le=3,
+    )
 
 # =========================
 # クイズ取得API
@@ -225,3 +242,192 @@ def ask(request: AskRequest):
         detail="Invalid AI_MODE configuration",
     )
 
+
+
+@router.post("/battle")
+def battle(request: BattleRequest):
+    """
+    ユーザーとWeb検索なしのAIの回答を比較する。
+    """
+
+    question = next(
+        (
+            item
+            for item in QUESTIONS
+            if item["id"] == request.question_id
+        ),
+        None,
+    )
+
+    if question is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Question not found",
+        )
+
+    mode = os.getenv("AI_MODE", "mock").lower()
+
+    if mode == "estimate":
+        raise HTTPException(
+            status_code=409,
+            detail="AI_MODE=estimateでは対戦を実行できません。",
+        )
+
+    # AIの回答を取得する
+    if mode == "mock":
+        # デモ用の固定回答（実際のモデル評価ではない）
+        mock_answers = {
+            "1": None,
+            "2": 2,
+            "3": 0,
+        }
+
+        ai_answer = AIAnswer(
+            selected=mock_answers.get(question["id"]),
+            reason="UI確認用のダミー回答です。",
+        )
+
+    elif mode == "adaption":
+        try:
+            ai_answer = generate_battle_answer(
+                question=question["question"],
+                options=question["options"],
+            )
+
+        except Exception:
+            logger.exception("Battle AI request failed")
+
+            raise HTTPException(
+                status_code=502,
+                detail=f"AIの回答を取得できませんでした。question: {question['question']} options: {','.join(question['options'])}",
+            ) from None
+
+    else:
+        raise HTTPException(
+            status_code=500,
+            detail="Invalid AI_MODE",
+        )
+
+    correct_index = question["answer"]
+
+    # ユーザーとAIの回答を同じ正解データで採点
+    user_correct = request.selected == correct_index
+    ai_correct = ai_answer.selected == correct_index
+
+    return {
+        "question_id": question["id"],
+        "correct_index": correct_index,
+        "mode": mode,
+        "user": {
+            "selected": request.selected,
+            "correct": user_correct,
+        },
+        "ai": {
+            "selected": ai_answer.selected,
+            "correct": ai_correct,
+            "reason": ai_answer.reason,
+        },
+    }
+
+
+@router.post("/explain")
+def explain(request: ExplanationRequest):
+    """
+    Web検索ありのAIによって、クイズの正解を解説する。
+    """
+
+    question = next(
+        (
+            item
+            for item in QUESTIONS
+            if item["id"] == request.question_id
+        ),
+        None,
+    )
+
+    if question is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Question not found",
+        )
+
+    correct_answer = question["options"][
+        question["answer"]
+    ]
+
+    ai_selected = request.ai_selected
+
+    ai_answer = (
+        question["options"][ai_selected]
+        if ai_selected is not None
+        else "回答できなかった"
+    )
+
+    mode = os.getenv("AI_MODE", "mock").lower()
+
+    if mode == "mock":
+        return {
+            "answer": question["explanation"],
+            "sources": [],
+            "mode": "mock",
+        }
+
+    if mode == "estimate":
+        raise HTTPException(
+            status_code=409,
+            detail="AI_MODE=estimateでは解説を生成できません。",
+        )
+
+    if mode != "adaption":
+        raise HTTPException(
+            status_code=500,
+            detail="Invalid AI_MODE",
+        )
+
+    prompt = f"""
+以下のクイズについてWeb検索を行い、
+信頼できる情報源に基づいて解説してください。
+
+問題:
+{question["question"]}
+
+選択肢:
+{question["options"]}
+
+登録されている正解:
+{correct_answer}
+
+Web検索なしのAIの回答:
+{ai_answer}
+
+解説する内容:
+1. Web検索で確認できた正解
+2. その出来事の背景
+3. 検索なしAIの回答が正しいかどうか
+4. 誤っていた場合はその訂正
+5. 情報源
+
+AIが正解している場合は、正解だったことを説明してください。
+登録されている正解と検索結果が矛盾する場合は、
+無理に一致させず、その違いを明示してください。
+出典を確認できない場合は、その旨を明記してください。
+"""
+
+    try:
+        # とろろさんの解説生成処理との接続箇所
+        result = generate_answer(prompt)
+
+    except Exception:
+        logger.exception("Explanation request failed")
+
+        raise HTTPException(
+            status_code=502,
+            detail="AI解説を取得できませんでした。",
+        ) from None
+
+    return {
+        "answer": result["answer"],
+        "sources": result.get("sources", []),
+        "usage": result.get("usage"),
+        "mode": "adaption",
+    }

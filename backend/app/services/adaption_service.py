@@ -172,7 +172,46 @@ def estimate_answer_cost(
 # =========================
 # Adaption APIによる回答生成
 # =========================
+from urllib.parse import urlsplit
 
+
+def extract_sources(response) -> list[dict]:
+    sources = []
+    seen_urls = set()
+
+    for item in response.output or []:
+        if item.type != "message":
+            continue
+
+        for content in item.content or []:
+            for annotation in content.annotations or []:
+
+                if annotation.get("type") != "url_citation":
+                    continue
+
+                url = annotation.get("url")
+
+                if not isinstance(url, str):
+                    continue
+
+                parsed = urlsplit(url)
+
+                if parsed.scheme not in ("http", "https"):
+                    continue
+
+                if not parsed.netloc or url in seen_urls:
+                    continue
+
+                seen_urls.add(url)
+
+                sources.append(
+                    {
+                        "title": annotation.get("title") or url,
+                        "url": url,
+                    }
+                )
+
+    return sources
 
 def generate_answer(question: str) -> dict:
     """
@@ -226,4 +265,5 @@ def generate_answer(question: str) -> dict:
                 usage.cost if usage else None
             ),
         },
+        "sources": extract_sources(response),
     }
