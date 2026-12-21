@@ -255,7 +255,7 @@ def ask(request: AskRequest):
     # =========================
 
     if mode == "mock":
-        if "オリンピック" in question or "五輪" in question:
+        if "ウィンダム・クラーク" in question:
             result = QUESTIONS[0]["explanation"]
 
         elif "W杯" in question or "ワールドカップ" in question:
@@ -263,9 +263,9 @@ def ask(request: AskRequest):
 
         elif "令和" in question:
             result = QUESTIONS[2]["explanation"]
-
+        
         else:
-            result = "デモでは冬季五輪、サッカーW杯、令和の年号について回答できます。"
+            result = "デモではウィンダム・クラーク、サッカーW杯、令和の年号について回答できます。"
 
         return {
             "answer": result,

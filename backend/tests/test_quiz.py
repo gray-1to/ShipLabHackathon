@@ -82,13 +82,13 @@ def test_ask():
     response = client.post(
         "/api/quiz/ask",
         json={
-            "question": "2026年の冬季五輪はどこ？",
+            "question": "ウィンダム・クラークについて教えて",
         },
     )
 
     assert response.status_code == 200
     assert response.json()["mode"] == "mock"
-    assert "イタリア" in response.json()["answer"]
+    assert "全米オープン優勝" in response.json()["answer"]
 
 
 def test_ask_unknown_question():
