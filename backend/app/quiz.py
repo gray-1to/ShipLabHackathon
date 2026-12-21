@@ -8,7 +8,6 @@ from app.services.adaption_service import (
     estimate_answer_cost,
     generate_answer,
 )
-
 from app.services.battle_service import (
     AIAnswer,
     generate_battle_answer,
@@ -21,19 +20,64 @@ router = APIRouter(prefix="/api/quiz", tags=["quiz"])
 
 # デモ用のダミーデータ
 QUESTIONS = [
+    # {
+    #     "id": "1",
+    #     "category": "スポーツ",
+    #     "question": "2026年の冬季オリンピックの開催国は？",
+    #     "options": [
+    #         "フランス",
+    #         "イタリア",
+    #         "カナダ",
+    #         "日本",
+    #     ],
+    #     "answer": 1,
+    #     "explanation": ("ミラノ・コルティナ大会の開催国はイタリアです。"),
+    # },
+    # {
+    #     "id": "2",
+    #     "category": "スポーツ",
+    #     "question": "2026年のサッカーW杯の開催国は何か国？",
+    #     "options": [
+    #         "1か国",
+    #         "2か国",
+    #         "3か国",
+    #         "4か国",
+    #     ],
+    #     "answer": 2,
+    #     "explanation": ("カナダ、メキシコ、米国の3か国による共同開催です。"),
+    # },
     {
         "id": "1",
         "category": "スポーツ",
-        "question": "2026年の冬季オリンピックの開催国は？",
+        "question": (
+            "2026年にシャインコック・ヒルズ・ゴルフクラブで開催された男子ゴルフの全米オープンで、"
+            "自身2度目となる優勝を飾った選手は誰でしょうか？"
+        ),
         "options": [
-            "フランス",
-            "イタリア",
-            "カナダ",
-            "日本",
+            "スコッティ・シェフラー",
+            "ウィンダム・クラーク",
+            "ローリー・マキロイ",
+            "ブライソン・デシャンボー",
         ],
         "answer": 1,
-        "explanation": ("ミラノ・コルティナ大会の開催国はイタリアです。"),
+        "explanation": (
+            "ウィンダム・クラークは、2026年の全米オープンで同じアメリカ出身のサム・バーンズを"
+            "1打差で破り、2023年以来となる2度目の全米オープン優勝を果たしました。"
+        ),
     },
+    # {
+    #     "id": "1",
+    #     "category": "スポーツ",
+    #     "question": "2026年の冬季オリンピックの開催国は？",
+    #     "options": [
+    #         "フランス",
+    #         "イタリア",
+    #         "カナダ",
+    #         "日本",
+    #     ],
+    #     "answer": 1,
+    #     "explanation": ("ミラノ・コルティナ大会の開催国はイタリアです。"),
+    # },
     {
         "id": "2",
         "category": "スポーツ",
@@ -76,6 +120,7 @@ class AnswerRequest(BaseModel):
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
 
+
 class BattleRequest(BaseModel):
     question_id: str
     selected: int = Field(ge=0, le=3)
@@ -88,6 +133,7 @@ class ExplanationRequest(BaseModel):
         ge=0,
         le=3,
     )
+
 
 # =========================
 # クイズ取得API
@@ -139,7 +185,6 @@ def answer(request: AnswerRequest):
 # =========================
 # AI回答API（ダミー実装）
 # =========================
-
 
 
 @router.post("/ask")
@@ -210,27 +255,17 @@ def ask(request: AskRequest):
     # =========================
 
     if mode == "mock":
-
-        if (
-            "オリンピック" in question
-            or "五輪" in question
-        ):
+        if "オリンピック" in question or "五輪" in question:
             result = QUESTIONS[0]["explanation"]
 
-        elif (
-            "W杯" in question
-            or "ワールドカップ" in question
-        ):
+        elif "W杯" in question or "ワールドカップ" in question:
             result = QUESTIONS[1]["explanation"]
 
         elif "令和" in question:
             result = QUESTIONS[2]["explanation"]
 
         else:
-            result = (
-                "デモでは冬季五輪、サッカーW杯、"
-                "令和の年号について回答できます。"
-            )
+            result = "デモでは冬季五輪、サッカーW杯、令和の年号について回答できます。"
 
         return {
             "answer": result,
@@ -243,7 +278,6 @@ def ask(request: AskRequest):
     )
 
 
-
 @router.post("/battle")
 def battle(request: BattleRequest):
     """
@@ -251,11 +285,7 @@ def battle(request: BattleRequest):
     """
 
     question = next(
-        (
-            item
-            for item in QUESTIONS
-            if item["id"] == request.question_id
-        ),
+        (item for item in QUESTIONS if item["id"] == request.question_id),
         None,
     )
 
@@ -299,7 +329,7 @@ def battle(request: BattleRequest):
 
             raise HTTPException(
                 status_code=502,
-                detail=f"AIの回答を取得できませんでした。question: {question['question']} options: {','.join(question['options'])}",
+                detail="AIの回答を取得できませんでした。",
             ) from None
 
     else:
@@ -337,11 +367,7 @@ def explain(request: ExplanationRequest):
     """
 
     question = next(
-        (
-            item
-            for item in QUESTIONS
-            if item["id"] == request.question_id
-        ),
+        (item for item in QUESTIONS if item["id"] == request.question_id),
         None,
     )
 
@@ -351,9 +377,7 @@ def explain(request: ExplanationRequest):
             detail="Question not found",
         )
 
-    correct_answer = question["options"][
-        question["answer"]
-    ]
+    correct_answer = question["options"][question["answer"]]
 
     ai_selected = request.ai_selected
 
@@ -385,8 +409,12 @@ def explain(request: ExplanationRequest):
         )
 
     prompt = f"""
+あなたは2026年のできごとに詳しいクイズ解説者です。
+
 以下のクイズについてWeb検索を行い、
 信頼できる情報源に基づいて解説してください。
+
+## 入力情報
 
 問題:
 {question["question"]}
@@ -400,17 +428,50 @@ def explain(request: ExplanationRequest):
 Web検索なしのAIの回答:
 {ai_answer}
 
-解説する内容:
-1. Web検索で確認できた正解
-2. その出来事の背景
-3. 検索なしAIの回答が正しいかどうか
-4. 誤っていた場合はその訂正
-5. 情報源
+## 回答ルール
 
-AIが正解している場合は、正解だったことを説明してください。
-登録されている正解と検索結果が矛盾する場合は、
-無理に一致させず、その違いを明示してください。
-出典を確認できない場合は、その旨を明記してください。
+- 日本語で分かりやすく説明する
+- Web検索で確認できた事実に基づいて回答する
+- 検索なしAIの回答が正しいかどうかを説明する
+- AIが誤答した場合は、その内容を訂正する
+- 登録されている正解と検索結果が矛盾する場合は、
+  その違いを明示する
+- 確認できない情報を推測で補完しない
+- 実際に参照した情報源を示す
+
+## 出力形式
+
+回答はMarkdown形式で出力してください。
+
+以下の構成を使用してください。
+
+## 正解
+正解を太字で示す。
+
+## できごとの概要
+問題に関連する事実を分かりやすく解説する。
+
+## AIの回答について
+Web検索なしのAIの回答を評価し、
+必要に応じて訂正する。
+
+## 覚えておきたいポイント
+重要な情報を箇条書きで3つ程度示す。
+
+必要に応じて以下のMarkdown記法を使用してください。
+
+- 見出し
+- 太字
+- 箇条書き
+- 番号付きリスト
+- 表
+- 引用
+- リンク
+
+Markdown全体をコードブロックで囲まないでください。
+HTMLタグは使用しないでください。
+JSON形式ではなく、Markdown本文のみを出力してください。
+存在を確認できない出典やURLは生成しないでください。
 """
 
     try:

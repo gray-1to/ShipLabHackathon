@@ -1,4 +1,3 @@
-
 import json
 import os
 
@@ -8,7 +7,7 @@ from pydantic import BaseModel, Field
 
 class AIAnswer(BaseModel):
     selected: int | None = Field(ge=0, le=3)
-    reason: str
+    reason: str = ""
 
 
 BATTLE_INSTRUCTIONS = """
@@ -64,28 +63,27 @@ def generate_battle_answer(
     )
 
     with Adaption(
-        timeout=60.0,
+        timeout=120.0,
         max_retries=0,
     ) as client:
-
         response = client.responses.create(
             model=model,
             instructions=BATTLE_INSTRUCTIONS,
             input=prompt,
-
             # Web検索を含むツールを無効化
             tools=[],
-
-            max_output_tokens=1000,
+            max_output_tokens=4096,
             store=False,
         )
 
-    if response.status != "completed":
-        raise RuntimeError(
-            "AI response was not completed"
-        )
+        if response.status != "completed":
+            raise RuntimeError(
+                f"AI response was not completed: "
+                f"status={response.status}, "
+                f"error={response.error}, "
+                f"incomplete_details={response.incomplete_details}, "
+                f"usage={response.usage}"
+            )
 
     # JSONの構造をPydanticで検証
-    return AIAnswer.model_validate_json(
-        response.output_text.strip()
-    )
+    return AIAnswer.model_validate_json(response.output_text.strip())

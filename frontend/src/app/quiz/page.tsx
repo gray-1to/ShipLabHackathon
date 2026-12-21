@@ -1,10 +1,10 @@
-
 "use client";
 
 import { useState } from "react";
 
 import BattleQuiz from "./BattleQuiz";
 import styles from "./quiz.module.css";
+import MarkdownContent from "./MarkdownContent";
 
 type Mode = "battle" | "ask";
 
@@ -24,8 +24,7 @@ export default function QuizPage() {
   const [mode, setMode] = useState<Mode>("battle");
 
   const [prompt, setPrompt] = useState("");
-  const [response, setResponse] =
-    useState<AskResponse | null>(null);
+  const [response, setResponse] = useState<AskResponse | null>(null);
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -77,21 +76,13 @@ export default function QuizPage() {
           AIも知らない2026年。
         </h1>
 
-        <p>
-          Web検索を使わないAIと、
-          2026年のできごとの知識で勝負しよう。
-        </p>
+        <p>Web検索を使わないAIと、 2026年のできごとの知識で勝負しよう。</p>
       </section>
 
-      <nav
-        className={styles.tabs}
-        aria-label="モード選択"
-      >
+      <nav className={styles.tabs} aria-label="モード選択">
         <button
           disabled={busy}
-          className={
-            mode === "battle" ? styles.active : ""
-          }
+          className={mode === "battle" ? styles.active : ""}
           onClick={() => setMode("battle")}
         >
           AIと勝負する
@@ -99,9 +90,7 @@ export default function QuizPage() {
 
         <button
           disabled={busy}
-          className={
-            mode === "ask" ? styles.active : ""
-          }
+          className={mode === "ask" ? styles.active : ""}
           onClick={() => setMode("ask")}
         >
           AIに質問する
@@ -114,19 +103,12 @@ export default function QuizPage() {
         <BattleQuiz />
       </div>
 
-      <section
-        hidden={mode !== "ask"}
-        className={styles.panel}
-      >
-        <span className={styles.category}>
-          AI ANSWER
-        </span>
+      <section hidden={mode !== "ask"} className={styles.panel}>
+        <span className={styles.category}>AI ANSWER</span>
 
         <h2>2026年について質問しよう</h2>
 
-        <p className={styles.muted}>
-          2026年のできごとについて質問できます。
-        </p>
+        <p className={styles.muted}>2026年のできごとについて質問できます。</p>
 
         <div className={styles.suggestions}>
           {[
@@ -152,9 +134,7 @@ export default function QuizPage() {
           value={prompt}
           maxLength={500}
           disabled={busy}
-          onChange={(event) =>
-            setPrompt(event.target.value)
-          }
+          onChange={(event) => setPrompt(event.target.value)}
           placeholder="2026年について聞いてみよう"
           aria-label="AIへの質問"
         />
@@ -177,13 +157,17 @@ export default function QuizPage() {
                   : "Adaption AIによる回答"}
             </strong>
 
-            <p>{response.answer}</p>
+            {response.mode === "adaption" ? (
+              <MarkdownContent content={response.answer} />
+            ) : (
+              <p>{response.answer}</p>
+            )}
 
             {response.usage && (
               <div className={styles.usage}>
                 <p>モデル：{response.model}</p>
 
-                <p>
+                {/* <p>
                   入力トークン：
                   {response.usage.input_tokens ?? "不明"}
                 </p>
@@ -191,7 +175,7 @@ export default function QuizPage() {
                 <p>
                   出力トークン：
                   {response.usage.output_tokens ?? "不明"}
-                </p>
+                </p> */}
 
                 <p>
                   利用料金：
@@ -211,9 +195,7 @@ export default function QuizPage() {
         )}
       </section>
 
-      <footer className={styles.footer}>
-        2026 REWIND
-      </footer>
+      <footer className={styles.footer}>2026 REWIND</footer>
     </main>
   );
 }

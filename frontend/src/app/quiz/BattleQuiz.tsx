@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import styles from "./quiz.module.css";
+import MarkdownContent from "./MarkdownContent";
 
 type Question = {
   id: string;
@@ -35,10 +35,7 @@ type Explanation = {
   }[];
 };
 
-async function api<T>(
-  path: string,
-  body?: object,
-): Promise<T> {
+async function api<T>(path: string, body?: object): Promise<T> {
   const response = await fetch(
     `/api/quiz/${path}`,
     body
@@ -71,8 +68,7 @@ export default function BattleQuiz() {
   const [selected, setSelected] = useState<number | null>(null);
 
   const [result, setResult] = useState<BattleResult | null>(null);
-  const [explanation, setExplanation] =
-    useState<Explanation | null>(null);
+  const [explanation, setExplanation] = useState<Explanation | null>(null);
 
   const [userScore, setUserScore] = useState(0);
   const [aiScore, setAiScore] = useState(0);
@@ -103,16 +99,10 @@ export default function BattleQuiz() {
 
   const question = questions[index];
 
-  const finished =
-    questions.length > 0 && index === questions.length;
+  const finished = questions.length > 0 && index === questions.length;
 
   async function submitBattle() {
-    if (
-      !question ||
-      selected === null ||
-      battleBusy ||
-      result
-    ) return;
+    if (!question || selected === null || battleBusy || result) return;
 
     setBattleBusy(true);
     setError("");
@@ -133,11 +123,7 @@ export default function BattleQuiz() {
         setAiScore((score) => score + 1);
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "対戦処理に失敗しました。",
-      );
+      setError(err instanceof Error ? err.message : "対戦処理に失敗しました。");
     } finally {
       setBattleBusy(false);
     }
@@ -160,9 +146,7 @@ export default function BattleQuiz() {
       setExplanation(data);
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "解説の取得に失敗しました。",
+        err instanceof Error ? err.message : "解説の取得に失敗しました。",
       );
     } finally {
       setExplainBusy(false);
@@ -228,10 +212,7 @@ export default function BattleQuiz() {
               あなた {userScore} 点 ／ AI {aiScore} 点
             </p>
 
-            <button
-              className={styles.primary}
-              onClick={resetBattle}
-            >
+            <button className={styles.primary} onClick={resetBattle}>
               もう一度対戦する
             </button>
           </div>
@@ -255,9 +236,7 @@ export default function BattleQuiz() {
               />
             </div>
 
-            <span className={styles.category}>
-              {question.category}
-            </span>
+            <span className={styles.category}>{question.category}</span>
 
             <h2>{question.question}</h2>
 
@@ -272,12 +251,8 @@ export default function BattleQuiz() {
                   className={[
                     styles.option,
                     selected === i ? styles.chosen : "",
-                    result?.correct_index === i
-                      ? styles.correct
-                      : "",
-                    result &&
-                    selected === i &&
-                    !result.user.correct
+                    result?.correct_index === i ? styles.correct : "",
+                    result && selected === i && !result.user.correct
                       ? styles.wrong
                       : "",
                   ].join(" ")}
@@ -310,18 +285,14 @@ export default function BattleQuiz() {
                 <h3>対戦結果</h3>
 
                 {result.mode === "mock" && (
-                  <p className={styles.muted}>
-                    ダミーAIによる対戦結果です。
-                  </p>
+                  <p className={styles.muted}>ダミーAIによる対戦結果です。</p>
                 )}
 
                 <div className={styles.resultGrid}>
                   <div className={styles.resultCard}>
                     <p>あなた</p>
 
-                    <h4>
-                      {question.options[result.user.selected]}
-                    </h4>
+                    <h4>{question.options[result.user.selected]}</h4>
 
                     <span
                       className={
@@ -353,9 +324,7 @@ export default function BattleQuiz() {
                       {result.ai.correct ? "正解" : "不正解"}
                     </span>
 
-                    <p className={styles.aiReason}>
-                      {result.ai.reason}
-                    </p>
+                    <p className={styles.aiReason}>{result.ai.reason}</p>
                   </div>
                 </div>
 
@@ -394,9 +363,7 @@ export default function BattleQuiz() {
                   <h3>AIによる解説</h3>
                 </div>
 
-                <p className={styles.explanationText}>
-                  {explanation.answer}
-                </p>
+                <MarkdownContent content={explanation.answer} />
 
                 <div className={styles.sources}>
                   <h4>出典</h4>

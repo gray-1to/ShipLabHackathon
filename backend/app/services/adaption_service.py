@@ -1,6 +1,6 @@
-
 import os
 from functools import lru_cache
+from urllib.parse import urlsplit
 
 from adaption import Adaption
 from transformers import AutoTokenizer
@@ -143,14 +143,10 @@ def estimate_answer_cost(
         output_tokens = MAX_OUTPUT_TOKENS
 
     # 入力料金
-    input_cost = (
-        input_tokens * INPUT_PRICE / 1_000_000
-    )
+    input_cost = input_tokens * INPUT_PRICE / 1_000_000
 
     # 出力料金
-    output_cost = (
-        output_tokens * OUTPUT_PRICE / 1_000_000
-    )
+    output_cost = output_tokens * OUTPUT_PRICE / 1_000_000
 
     # 合計料金
     total_cost = input_cost + output_cost
@@ -160,9 +156,7 @@ def estimate_answer_cost(
         "tokenizer_model": TOKENIZER_MODEL,
         "estimated_input_tokens": input_tokens,
         "estimated_output_tokens": output_tokens,
-        "estimated_total_tokens": (
-            input_tokens + output_tokens
-        ),
+        "estimated_total_tokens": (input_tokens + output_tokens),
         "estimated_input_cost": input_cost,
         "estimated_output_cost": output_cost,
         "estimated_cost_credits": total_cost,
@@ -172,9 +166,6 @@ def estimate_answer_cost(
 # =========================
 # Adaption APIによる回答生成
 # =========================
-from urllib.parse import urlsplit
-
-
 def extract_sources(response) -> list[dict]:
     sources = []
     seen_urls = set()
@@ -185,7 +176,6 @@ def extract_sources(response) -> list[dict]:
 
         for content in item.content or []:
             for annotation in content.annotations or []:
-
                 if annotation.get("type") != "url_citation":
                     continue
 
@@ -213,6 +203,7 @@ def extract_sources(response) -> list[dict]:
 
     return sources
 
+
 def generate_answer(question: str) -> dict:
     """
     Adaption APIを利用して回答を生成する。
@@ -227,7 +218,6 @@ def generate_answer(question: str) -> dict:
         timeout=60.0,
         max_retries=0,
     ) as client:
-
         response = client.responses.create(
             model=model,
             instructions=INSTRUCTIONS,
@@ -252,18 +242,10 @@ def generate_answer(question: str) -> dict:
         "model": model,
         "mode": "adaption",
         "usage": {
-            "input_tokens": (
-                usage.input_tokens if usage else None
-            ),
-            "output_tokens": (
-                usage.output_tokens if usage else None
-            ),
-            "total_tokens": (
-                usage.total_tokens if usage else None
-            ),
-            "cost_usd": (
-                usage.cost if usage else None
-            ),
+            "input_tokens": (usage.input_tokens if usage else None),
+            "output_tokens": (usage.output_tokens if usage else None),
+            "total_tokens": (usage.total_tokens if usage else None),
+            "cost_usd": (usage.cost if usage else None),
         },
         "sources": extract_sources(response),
     }
