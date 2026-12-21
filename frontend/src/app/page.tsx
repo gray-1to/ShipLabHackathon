@@ -29,9 +29,7 @@ export default function Home() {
       setMessage(data.message);
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "不明なエラーが発生しました"
+        err instanceof Error ? err.message : "不明なエラーが発生しました",
       );
     } finally {
       setLoading(false);
@@ -39,12 +37,11 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col
-                     items-center justify-center gap-6 p-8">
-
-      <h1 className="text-3xl font-bold">
-        Next.js + FastAPI
-      </h1>
+    <main
+      className="flex min-h-screen flex-col
+                     items-center justify-center gap-6 p-8"
+    >
+      <h1 className="text-3xl font-bold">Next.js + FastAPI</h1>
 
       <input
         type="text"
@@ -63,13 +60,9 @@ export default function Home() {
         {loading ? "処理中..." : "Python APIを呼び出す"}
       </button>
 
-      {message && (
-        <p className="text-xl">{message}</p>
-      )}
+      {message && <p className="text-xl">{message}</p>}
 
-      {error && (
-        <p className="text-red-500">{error}</p>
-      )}
+      {error && <p className="text-red-500">{error}</p>}
     </main>
   );
 }

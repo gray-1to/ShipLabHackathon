@@ -1,0 +1,843 @@
+/* =========================
+   ページ全体
+========================= */
+
+.shell {
+  min-height: 100vh;
+  background: #f4f2e9;
+  color: #172d29;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  padding: 24px max(20px, calc((100vw - 760px) / 2)) 32px;
+  box-sizing: border-box;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #b8c3b7;
+  padding-bottom: 18px;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span,
+.hero h1 span {
+  color: #e36b3e;
+}
+
+.demo {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border: 1px solid #81958a;
+  border-radius: 20px;
+  padding: 6px 10px;
+}
+
+/* =========================
+   メインタイトル
+========================= */
+
+.hero {
+  padding: 38px 0 26px;
+}
+
+.hero > p:first-child {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: #64796e;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.hero > p:last-child,
+.muted {
+  color: #52675e;
+  font-size: 14px;
+}
+
+/* =========================
+   モード切り替え
+========================= */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #b8c3b7;
+  border-radius: 10px;
+  font-weight: bold;
+  background: transparent;
+  color: #173d33;
+  cursor: pointer;
+}
+
+.tabs .active {
+  background: #173d33;
+  color: white;
+  border-color: #173d33;
+}
+
+/* =========================
+   メインパネル
+========================= */
+
+.panel {
+  background: #fffefa;
+  border: 1px solid #d3d9ce;
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 34px);
+  box-shadow: 0 8px 28px #21382d0b;
+}
+
+.panel h2 {
+  font-size: clamp(21px, 4vw, 28px);
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 12px 0 20px;
+}
+
+/* =========================
+   クイズの進捗
+========================= */
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: bold;
+  color: #64796e;
+}
+
+.track {
+  height: 5px;
+  background: #e4e8df;
+  border-radius: 5px;
+  margin: 12px 0 24px;
+  overflow: hidden;
+}
+
+.track div {
+  height: 100%;
+  background: #e36b3e;
+  transition: width 0.2s;
+}
+
+.category {
+  display: inline-block;
+  background: #e7eee4;
+  color: #315a49;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* =========================
+   選択肢
+========================= */
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 13px;
+  border: 1px solid #d3d9ce;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #172d29;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.option:hover:not(:disabled) {
+  background: #f0f4ec;
+}
+
+.option span {
+  background: #edf0e9;
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+.option.chosen {
+  border-color: #315a49;
+  background: #eef5eb;
+}
+
+.option.correct {
+  border-color: #277547;
+  background: #e3f3e6;
+}
+
+.option.wrong {
+  border-color: #bc4736;
+  background: #ffede7;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+/* =========================
+   メインボタン
+========================= */
+
+.primary {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  background: #173d33;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary:hover:not(:disabled) {
+  background: #285344;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================
+   採点・AI回答結果
+========================= */
+
+.feedback {
+  margin-top: 18px;
+  padding: 16px;
+  background: #eef3e9;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.feedback p {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+
+/* =========================
+   最終スコア
+========================= */
+
+.finish {
+  text-align: center;
+}
+
+.finish h2 {
+  font-size: 60px;
+  color: #173d33;
+}
+
+/* =========================
+   AI質問画面
+========================= */
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.suggestions button {
+  border: 1px solid #b8c3b7;
+  border-radius: 20px;
+  padding: 8px 10px;
+  background: transparent;
+  color: #315a49;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.suggestions button:hover:not(:disabled) {
+  background: #eef5eb;
+}
+
+.panel textarea {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  border: 1px solid #b8c3b7;
+  border-radius: 10px;
+  padding: 12px;
+  background: white;
+  color: #172d29;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* =========================
+   エラー・フッター
+========================= */
+
+.error {
+  color: #a42e25;
+  margin-top: 12px;
+}
+
+.footer {
+  text-align: center;
+  color: #64796e;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+/* =========================
+   アクセシビリティ
+========================= */
+
+.shell button:focus-visible,
+.shell textarea:focus-visible {
+  outline: 3px solid #e36b3e;
+  outline-offset: 2px;
+}
+
+/* =========================
+   レスポンシブ対応
+========================= */
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 16px;
+  }
+
+  .hero {
+    padding: 26px 0 20px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .tabs button {
+    font-size: 13px;
+    padding: 12px 6px;
+  }
+
+  .finish h2 {
+    font-size: 48px;
+  }
+}
+
+/* =========================
+   スコアボード
+========================= */
+
+.scoreBoard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.scoreCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #fffefa;
+  border: 1px solid #d3d9ce;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.scoreCard > span {
+  color: #52675e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scoreCard strong {
+  font-size: 42px;
+  line-height: 1.2;
+  color: #173d33;
+}
+
+.versus {
+  color: #e36b3e;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* =========================
+   対戦結果
+========================= */
+
+.battleResult {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #d3d9ce;
+}
+
+.battleResult h3,
+.explanationHeader h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.resultGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.resultCard {
+  min-width: 0;
+  background: #fffefa;
+  border: 1px solid #d3d9ce;
+  border-radius: 12px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.resultCard > p:first-child {
+  color: #52675e;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.resultCard h4 {
+  margin: 12px 0;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.correctBadge,
+.wrongBadge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.correctBadge {
+  background: #e3f3e6;
+  color: #277547;
+}
+
+.wrongBadge {
+  background: #ffede7;
+  color: #bc4736;
+}
+
+.aiReason {
+  margin-top: 12px;
+  color: #52675e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.correctAnswer {
+  margin-top: 16px;
+  padding: 14px;
+  background: #e3f3e6;
+  border-radius: 9px;
+  color: #173d33;
+  font-weight: 800;
+}
+
+/* =========================
+   Web検索による解説
+========================= */
+
+.explanationPanel {
+  margin-top: 24px;
+  padding: 20px;
+  background: #eef3e9;
+  border: 1px solid #ccd9c8;
+  border-radius: 12px;
+}
+
+.explanationHeader h3 {
+  margin-top: 12px;
+}
+
+.explanationText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.sources {
+  border-top: 1px solid #ccd9c8;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.sources h4 {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.sources ol {
+  padding-left: 20px;
+  list-style: decimal;
+}
+
+.sources li {
+  margin: 8px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.sources a {
+  color: #315a49;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =========================
+   次の問題
+========================= */
+
+.nextButton {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  background: transparent;
+  color: #173d33;
+  border: 1px solid #b8c3b7;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.nextButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.usage {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #d3d9ce;
+  font-size: 13px;
+}
+
+/* =========================
+   レスポンシブ対応
+========================= */
+
+@media (max-width: 480px) {
+  .scoreBoard {
+    gap: 8px;
+  }
+
+  .scoreCard {
+    padding: 12px 8px;
+  }
+
+  .scoreCard strong {
+    font-size: 34px;
+  }
+
+  .resultGrid {
+    gap: 8px;
+  }
+
+  .resultCard {
+    padding: 12px;
+  }
+
+  .resultCard h4 {
+    font-size: 17px;
+  }
+
+  .explanationPanel {
+    padding: 16px;
+  }
+}
+
+/* =========================
+   Markdown 全体
+========================= */
+
+.markdownContent {
+  color: #172d29;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.markdownContent > :first-child {
+  margin-top: 0;
+}
+
+.markdownContent > :last-child {
+  margin-bottom: 0;
+}
+
+/* =========================
+   見出し
+========================= */
+
+.markdownContent h1 {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.4;
+  margin: 28px 0 16px;
+  color: #173d33;
+}
+
+.markdownContent h2 {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 26px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ccd9c8;
+  color: #173d33;
+}
+
+.markdownContent h3 {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 20px 0 10px;
+  color: #315a49;
+}
+
+.markdownContent h4,
+.markdownContent h5,
+.markdownContent h6 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 16px 0 8px;
+}
+
+/* =========================
+   段落・文字装飾
+========================= */
+
+.markdownContent p {
+  margin: 12px 0;
+  line-height: 1.9;
+  white-space: normal;
+}
+
+.markdownContent strong {
+  font-weight: 800;
+  color: #173d33;
+}
+
+.markdownContent em {
+  font-style: italic;
+}
+
+.markdownContent del {
+  color: #64796e;
+  text-decoration: line-through;
+}
+
+/* =========================
+   箇条書き
+========================= */
+
+.markdownContent ul {
+  list-style-type: disc;
+  padding-left: 24px;
+  margin: 14px 0;
+}
+
+.markdownContent ol {
+  list-style-type: decimal;
+  padding-left: 24px;
+  margin: 14px 0;
+}
+
+.markdownContent li {
+  margin: 7px 0;
+  padding-left: 2px;
+}
+
+.markdownContent li::marker {
+  color: #315a49;
+}
+
+.markdownContent li > ul,
+.markdownContent li > ol {
+  margin: 6px 0;
+}
+
+.markdownContent li > p {
+  margin: 4px 0;
+}
+
+/* =========================
+   表
+========================= */
+
+.markdownTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0;
+  border: 1px solid #ccd9c8;
+  border-radius: 9px;
+}
+
+.markdownContent table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+  background: #fffefa;
+}
+
+.markdownContent th {
+  padding: 12px 14px;
+  font-weight: 800;
+  background: #173d33;
+  color: white;
+  border: 1px solid #ccd9c8;
+}
+
+.markdownContent td {
+  padding: 12px 14px;
+  border: 1px solid #d3d9ce;
+  vertical-align: top;
+}
+
+.markdownContent tr:nth-child(even) td {
+  background: #f4f7f2;
+}
+
+/* =========================
+   引用
+========================= */
+
+.markdownContent blockquote {
+  margin: 18px 0;
+  padding: 12px 16px;
+  color: #315a49;
+  background: #f4f2e9;
+  border-left: 4px solid #e36b3e;
+  border-radius: 0 8px 8px 0;
+}
+
+.markdownContent blockquote p {
+  margin: 6px 0;
+}
+
+/* =========================
+   コード
+========================= */
+
+.markdownContent code {
+  font-family: monospace;
+  font-size: 0.9em;
+  background: #e4eae1;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.markdownContent pre {
+  margin: 16px 0;
+  padding: 16px;
+  background: #173d33;
+  color: #f4f2e9;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.7;
+}
+
+.markdownContent pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  white-space: pre;
+}
+
+/* =========================
+   リンク
+========================= */
+
+.markdownContent a {
+  color: #216b55;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.markdownContent a:hover {
+  color: #e36b3e;
+}
+
+/* =========================
+   水平線
+========================= */
+
+.markdownContent hr {
+  border: none;
+  border-top: 1px solid #ccd9c8;
+  margin: 24px 0;
+}
+
+/* =========================
+   レスポンシブ対応
+========================= */
+
+@media (max-width: 480px) {
+  .markdownContent {
+    font-size: 14px;
+  }
+
+  .markdownContent h1 {
+    font-size: 23px;
+  }
+
+  .markdownContent h2 {
+    font-size: 19px;
+  }
+
+  .markdownContent h3 {
+    font-size: 16px;
+  }
+
+  .markdownContent th,
+  .markdownContent td {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}

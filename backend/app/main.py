@@ -1,7 +1,12 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from app.quiz import router as quiz_router
+
 app = FastAPI(title="My Web App API")
+
+# クイズAPIのルーターを登録（追加）
+app.include_router(quiz_router)
 
 
 class MessageRequest(BaseModel):

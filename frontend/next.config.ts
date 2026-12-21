@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
 
+const BACKEND_URL =
+  process.env.BACKEND_URL || "http://127.0.0.1:8000";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+
+  experimental: {
+    proxyTimeout: 180_000,
+  },
 
   turbopack: {
     rules: {
@@ -13,12 +20,11 @@ const nextConfig: NextConfig = {
     },
   },
 
-  // FastAPIへのリクエスト転送
   async rewrites() {
     return [
       {
         source: "/api/:path*",
-        destination: `${process.env.BACKEND_URL || "http://127.0.0.1:8000"}/api/:path*`,
+        destination: `${BACKEND_URL}/api/:path*`,
       },
     ];
   },

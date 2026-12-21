@@ -5,7 +5,10 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "adaption>=0.16.0",
     "fastapi>=0.168.1",
+    "jinja2>=3.1.6",
+    "transformers>=5.27.1",
     "uvicorn[standard]>=0.57.0",
 ]
 
