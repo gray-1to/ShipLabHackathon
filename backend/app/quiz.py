@@ -263,13 +263,13 @@ def ask(request: AskRequest):
 
         elif "令和" in question:
             result = QUESTIONS[2]["explanation"]
-        
+
         else:
             result = (
                 "デモではウィンダム・クラーク、"
                 "サッカーW杯、令和の年号について回答できます。"
             )
-            
+
         return {
             "answer": result,
             "mode": "mock",
