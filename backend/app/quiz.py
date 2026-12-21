@@ -265,8 +265,11 @@ def ask(request: AskRequest):
             result = QUESTIONS[2]["explanation"]
         
         else:
-            result = "デモではウィンダム・クラーク、サッカーW杯、令和の年号について回答できます。"
-
+            result = (
+                "デモではウィンダム・クラーク、"
+                "サッカーW杯、令和の年号について回答できます。"
+            )
+            
         return {
             "answer": result,
             "mode": "mock",
